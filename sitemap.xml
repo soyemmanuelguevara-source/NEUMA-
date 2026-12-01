@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://SITE_URL.invalid/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://SITE_URL.invalid/assets/img/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://SITE_URL.invalid/assets/img/fotos/hero-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE_URL.invalid/assets/img/fotos/panel-bodas-960.jpg</image:loc></image:image>
+    <image:image><image:loc>https://SITE_URL.invalid/assets/img/fotos/panel-fiestas-960.jpg</image:loc></image:image>
+    <image:image><image:loc>https://SITE_URL.invalid/assets/img/fotos/panel-marcas-960.jpg</image:loc></image:image>
+    <image:image><image:loc>https://SITE_URL.invalid/assets/img/fotos/panel-noches-960.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-monaco-portada-1280.webp</video:thumbnail_loc>
+      <video:title>NUMA band en el estudio: Mónaco</video:title>
+      <video:description>NUMA band, banda para eventos en Guadalajara y todo México, toca su versión de Mónaco (original de Danny Ocean y LAGOS).</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-monaco-720.mp4</video:content_loc>
+      <video:duration>83</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-vivir-asi-portada-1280.webp</video:thumbnail_loc>
+      <video:title>NUMA band en el estudio: Vivir así</video:title>
+      <video:description>NUMA band, banda para eventos en Guadalajara y todo México, toca su versión de Vivir así (original de Nathy Peluso).</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-vivir-asi-720.mp4</video:content_loc>
+      <video:duration>115</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-ojos-marrones-portada-1280.webp</video:thumbnail_loc>
+      <video:title>NUMA band en el estudio: Ojos marrones</video:title>
+      <video:description>NUMA band, banda para eventos en Guadalajara y todo México, toca su versión de Ojos marrones (original de Lasso).</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-ojos-marrones-720.mp4</video:content_loc>
+      <video:duration>71</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-plaza-1-portada.webp</video:thumbnail_loc>
+      <video:title>NUMA band en vivo, video 1</video:title>
+      <video:description>NUMA band, banda para eventos, tocando en vivo ante su público.</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-plaza-1.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-plaza-2-portada.webp</video:thumbnail_loc>
+      <video:title>NUMA band en vivo, video 2</video:title>
+      <video:description>NUMA band, banda para eventos, tocando en vivo ante su público.</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-plaza-2.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-plaza-3-portada.webp</video:thumbnail_loc>
+      <video:title>NUMA band en vivo, video 3</video:title>
+      <video:description>NUMA band, banda para eventos, tocando en vivo ante su público.</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-plaza-3.mp4</video:content_loc>
+      <video:duration>44</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-plaza-4-portada.webp</video:thumbnail_loc>
+      <video:title>NUMA band en vivo, video 4</video:title>
+      <video:description>NUMA band, banda para eventos, tocando en vivo ante su público.</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-plaza-4.mp4</video:content_loc>
+      <video:duration>29</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://SITE_URL.invalid/assets/video/numa-plaza-5-portada.webp</video:thumbnail_loc>
+      <video:title>NUMA band en vivo, video 5</video:title>
+      <video:description>NUMA band, banda para eventos, tocando en vivo ante su público.</video:description>
+      <video:content_loc>https://SITE_URL.invalid/assets/video/numa-plaza-5.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://SITE_URL.invalid/aviso-de-privacidad.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+</urlset>

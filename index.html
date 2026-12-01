@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Antes del primer pintado: .js.mov activa las animaciones y .con-entrada la pantalla de bienvenida. Si el
+       dispositivo pide "reducir movimiento" se usa .quieta, y la página ofrece un botón para activarlas. Si
+       js/numa.js no llega a ejecutarse, a los 9 s todo se muestra sin efectos. -->
+  <script>
+    (function (h) {
+      var quieta = false;
+      try { quieta = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      try { if (localStorage.getItem('numa-animar') === '1') quieta = false; } catch (e) {}
+      window.NUMA_QUIETO = quieta;
+      h.classList.add('js', quieta ? 'quieta' : 'mov');
+      if (!quieta) h.classList.add('con-entrada');
+      setTimeout(function () { if (!h.classList.contains('js-lista')) h.classList.remove('js', 'mov', 'con-entrada'); }, 9000);
+    })(document.documentElement);
+  </script>
+
+  <!-- [COMPLETAR: dominio] Las URLs absolutas usan https://SITE_URL.invalid, un dominio que nunca existe.
+       Al tener el dominio: python3 seo/aplicar-site-url.py https://www.tu-dominio.com -->
+  <title>NUMA Band | Banda para eventos y bodas en Guadalajara</title>
+  <meta name="description" content="NUMA band: banda para eventos en Guadalajara y todo México. Música en vivo para bodas, marcas y fiestas privadas. Cotiza tu fecha por WhatsApp.">
+  <meta name="author" content="NUMA">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#182C20">
+  <link rel="canonical" href="https://SITE_URL.invalid/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="NUMA">
+  <meta property="og:url" content="https://SITE_URL.invalid/">
+  <meta property="og:title" content="NUMA Band | Luxury Live Music Experience">
+  <meta property="og:description" content="NUMA band: banda para eventos en Guadalajara y todo México. Música en vivo para bodas, marcas y fiestas privadas. Cotiza tu fecha por WhatsApp.">
+  <meta property="og:image" content="https://SITE_URL.invalid/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Los cuatro integrantes de NUMA frente a una cortina roja, con el logotipo y la frase Luxury Live Music Experience">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NUMA Band | Luxury Live Music Experience">
+  <meta name="twitter:description" content="NUMA band: banda para eventos en Guadalajara y todo México. Música en vivo para bodas, marcas y fiestas privadas. Cotiza tu fecha por WhatsApp.">
+  <meta name="twitter:image" content="https://SITE_URL.invalid/assets/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Los cuatro integrantes de NUMA frente a una cortina roja, con el logotipo y la frase Luxury Live Music Experience">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/img/numa-insignia.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://SITE_URL.invalid/#website",
+      "url": "https://SITE_URL.invalid/",
+      "name": "NUMA",
+      "alternateName": [
+        "NUMA band",
+        "Banda NUMA"
+      ],
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@id": "https://SITE_URL.invalid/#banda"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://SITE_URL.invalid/#pagina",
+      "url": "https://SITE_URL.invalid/",
+      "name": "NUMA Band | Banda para eventos y bodas en Guadalajara",
+      "description": "NUMA band: banda para eventos en Guadalajara y todo México. Música en vivo para bodas, marcas y fiestas privadas. Cotiza tu fecha por WhatsApp.",
+      "inLanguage": "es-MX",
+      "isPartOf": {
+        "@id": "https://SITE_URL.invalid/#website"
+      },
+      "about": {
+        "@id": "https://SITE_URL.invalid/#banda"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://SITE_URL.invalid/assets/img/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://SITE_URL.invalid/#banda",
+      "name": "NUMA",
+      "alternateName": [
+        "NUMA band",
+        "Banda NUMA"
+      ],
+      "url": "https://SITE_URL.invalid/",
+      "logo": "https://SITE_URL.invalid/icon-512.png",
+      "image": "https://SITE_URL.invalid/assets/img/og-image.jpg",
+      "slogan": "Luxury Live Music Experience",
+      "description": "NUMA band es una banda para eventos (voz, guitarra, bajo y batería) que lleva pop-funk en vivo a bodas, eventos de marca, fiestas privadas, hoteles y restaurantes en Guadalajara y todo México.",
+      "genre": "Pop-Funk",
+      "sameAs": [
+        "https://www.instagram.com/_numamusic",
+        "https://www.tiktok.com/@numa_music1",
+        "https://www.facebook.com/share/19p6Dfw7f9/"
+      ],
+      "telephone": [
+        "+523316378504",
+        "+523335021853"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Guadalajara"
+        },
+        {
+          "@type": "Country",
+          "name": "México"
+        }
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Banda en vivo para bodas",
+            "serviceType": "Banda para eventos",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Guadalajara"
+              },
+              {
+                "@type": "Country",
+                "name": "México"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Banda en vivo para eventos corporativos y de marca",
+            "serviceType": "Banda para eventos",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Guadalajara"
+              },
+              {
+                "@type": "Country",
+                "name": "México"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Banda en vivo para fiestas privadas",
+            "serviceType": "Banda para eventos",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Guadalajara"
+              },
+              {
+                "@type": "Country",
+                "name": "México"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Música en vivo para hoteles y restaurantes",
+            "serviceType": "Banda para eventos",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Guadalajara"
+              },
+              {
+                "@type": "Country",
+                "name": "México"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(orientation: portrait)" imagesrcset="assets/img/fotos/hero-movil-480.avif 480w, assets/img/fotos/hero-movil-840.avif 840w, assets/img/fotos/hero-movil-1260.avif 1260w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(orientation: landscape)" imagesrcset="assets/img/fotos/hero-960.avif 960w, assets/img/fotos/hero-1600.avif 1600w, assets/img/fotos/hero-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/numa.css?v=23">
+
+  <script src="js/medios.js?v=23" defer></script>
+  <script src="js/numa-contacto.js?v=23" defer></script>
+  <script src="js/numa.js?v=23" defer></script>
+  <script src="js/celular.js?v=23" defer></script>
+  <script src="js/telon-logo.js?v=23" defer></script>
+  <script src="js/telon.js?v=23" defer></script>
+  <script src="js/videos.js?v=23" defer></script>
+  <script src="js/portada.js?v=23" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4zM16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4zM16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6 18 12l-9.5 6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2.5h-3.2v12.9a2.9 2.9 0 1 1-2-2.76V9.4a6.1 6.1 0 1 0 5.2 6.03V9a8 8 0 0 0 4.5 1.4V7.2a4.5 4.5 0 0 1-4.5-4.7Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.87v-7.02H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.45h-1.25c-1.23 0-1.62.77-1.62 1.56V12h2.77l-.44 2.85h-2.33v7.02A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Bienvenida: el logotipo completo de NUMA aparece letra por letra y el telón se abre. Clic o Esc la saltan. -->
+  <div class="entrada" aria-hidden="true">
+    <div class="entrada__hoja entrada__hoja--sup"></div>
+    <div class="entrada__hoja entrada__hoja--inf"></div>
+    <div class="entrada__centro">
+      <div class="entrada__marco">
+        <i></i><i></i><i></i><i></i>
+        <svg class="entrada__logo" viewBox="0 0 1070 295" focusable="false">
+          <g class="entrada__letra" style="--i:0"><g transform="scale(.25)"><g transform="translate(0.000000,1180.000000) scale(0.100000,-0.100000)"><path d="M325 11659 c-117 -10 -147 -20 -162 -50 -24 -49 -33 -800 -39 -3144 -9 -3497 15 -7808 46 -8140 13 -138 16 -150 46 -164 58 -26 380 -33 1204 -27 454 3 878 10 942 14 l118 7 17 17 17 18 12 1922 c7 1058 17 2778 23 3823 14 2504 21 3062 47 3573 l6 123 24 16 24 16 63 -13 c97 -19 210 -69 827 -367 316 -153 416 -201 440 -212 14 -6 32 -15 40 -20 8 -5 58 -29 110 -54 211 -100 264 -125 475 -227 121 -59 265 -129 320 -155 55 -26 201 -97 325 -158 124 -60 263 -127 310 -149 85 -39 158 -75 530 -256 107 -52 249 -120 315 -152 66 -32 190 -92 275 -133 85 -41 207 -100 270 -130 64 -31 126 -67 138 -80 l23 -25 -12 -2728 c-11 -2682 -9 -3720 12 -4283 11 -302 18 -344 61 -360 66 -24 508 -34 1258 -27 806 7 961 13 987 39 l16 16 8 238 c23 689 30 1422 39 3828 5 1452 15 3223 21 3935 11 1238 6 3044 -9 3303 l-7 119 -18 13 -18 13 -522 6 c-917 10 -1347 12 -1554 7 l-202 -6 -23 -23 -22 -22 -8 -128 c-4 -70 -12 -514 -18 -987 -12 -970 -21 -1259 -38 -1292 -19 -35 -56 -38 -141 -13 -42 13 -87 29 -101 36 -14 7 -70 33 -125 59 -55 26 -107 51 -115 56 -8 5 -26 14 -40 20 -62 28 -438 211 -1105 539 -359 176 -607 298 -895 438 -102 49 -277 135 -390 190 -308 150 -448 217 -525 252 -71 31 -227 106 -255 122 -8 4 -26 13 -40 19 -14 7 -70 33 -125 59 -55 27 -131 63 -170 80 -65 30 -148 70 -495 237 -74 36 -171 82 -215 103 -44 21 -132 62 -195 93 -253 120 -307 146 -355 167 l-50 21 -50 -5 c-27 -3 -153 -13 -280 -21 -126 -8 -246 -19 -265 -25 -19 -5 -96 -10 -171 -10 l-136 0 -46 20 c-78 35 -259 46 -452 29z"/></g></g></g>
+          <g class="entrada__letra" style="--i:1"><g transform="scale(.25)"><g transform="translate(0.000000,1180.000000) scale(0.100000,-0.100000)"><path d="M11116 11645 l-21 -10 -7 -75 c-4 -41 -13 -203 -20 -360 l-13 -285 0 -2885 c0 -2935 18 -6458 35 -6920 11 -271 25 -376 62 -451 82 -164 242 -283 473 -353 50 -15 104 -32 120 -38 17 -5 50 -14 75 -20 25 -5 72 -16 105 -24 33 -9 98 -22 145 -30 47 -7 107 -18 133 -24 108 -22 1025 -30 3612 -30 l2700 1 105 18 c157 28 218 42 289 62 35 11 77 19 93 19 16 0 41 6 56 14 15 7 43 17 62 21 19 4 54 16 77 26 23 11 47 19 53 19 6 0 30 10 53 22 23 12 50 26 61 31 88 43 174 102 274 187 l82 71 -1 5177 c0 2847 -4 5269 -9 5382 -10 245 -28 420 -46 439 l-13 14 -1063 9 c-585 5 -1082 6 -1104 3 -23 -3 -50 -12 -60 -20 l-19 -13 -12 -174 c-26 -373 -35 -1909 -30 -4913 3 -1633 1 -3456 -3 -4050 l-8 -1080 -19 -88 c-11 -49 -26 -92 -33 -97 -26 -16 -177 -20 -1235 -31 -1014 -11 -2237 -7 -2423 8 l-83 6 -16 31 c-45 87 -62 1153 -63 4031 -1 1954 -13 4274 -25 4930 -4 171 -10 555 -14 853 l-9 544 -21 21 -22 22 -597 7 c-1099 13 -1655 14 -1676 3z"/></g></g></g>
+          <g class="entrada__letra" style="--i:2"><g transform="scale(.25)"><g transform="translate(0.000000,1180.000000) scale(0.100000,-0.100000)"><path d="M31160 11661 c-8 -5 -37 -19 -65 -31 -27 -12 -75 -34 -105 -47 -85 -39 -162 -74 -195 -88 -16 -7 -59 -27 -95 -43 -36 -17 -108 -49 -160 -72 -52 -23 -122 -54 -155 -70 -33 -15 -87 -40 -120 -55 -117 -52 -151 -68 -220 -99 -38 -18 -95 -43 -125 -56 -30 -12 -86 -37 -125 -55 -73 -35 -196 -90 -230 -105 -11 -5 -64 -30 -118 -55 -54 -25 -100 -45 -103 -45 -3 0 -44 -18 -92 -41 -87 -41 -141 -65 -219 -100 -78 -35 -127 -57 -193 -87 -36 -17 -126 -57 -200 -90 -74 -33 -155 -70 -180 -82 -43 -21 -130 -61 -215 -100 -51 -23 -135 -61 -205 -93 -30 -14 -95 -43 -145 -65 -49 -22 -153 -70 -230 -107 -77 -37 -169 -80 -205 -97 -36 -17 -101 -47 -145 -68 -328 -157 -330 -157 -580 -45 -16 7 -59 26 -95 41 -36 15 -117 52 -180 81 -212 100 -235 111 -305 143 -38 17 -101 47 -140 65 -38 18 -104 49 -145 68 -167 78 -335 157 -555 262 -120 57 -225 106 -310 145 -38 18 -106 49 -150 70 -119 55 -301 139 -375 173 -92 42 -188 86 -235 107 -22 11 -71 33 -110 51 -38 17 -116 54 -173 80 -56 27 -105 49 -108 49 -2 0 -41 18 -87 39 -78 37 -138 65 -272 126 -33 15 -102 47 -153 71 -51 24 -94 44 -97 44 -2 0 -37 15 -77 34 -40 19 -127 58 -193 87 l-120 52 -605 5 c-628 4 -981 -5 -1002 -26 -7 -7 -16 -54 -20 -105 -20 -221 -27 -2053 -22 -5467 5 -3443 15 -5072 34 -5580 l8 -225 17 -48 c12 -33 23 -48 38 -51 174 -34 2006 -35 2214 0 23 3 34 11 38 27 14 66 36 1140 45 2197 5 663 12 1405 15 1650 3 245 10 1471 16 2725 5 1254 14 2386 19 2515 9 244 20 329 48 356 l16 16 80 -4 c45 -3 97 -12 116 -21 19 -8 64 -27 100 -42 36 -15 117 -52 180 -82 168 -80 300 -143 430 -206 63 -30 155 -73 203 -96 48 -23 125 -59 170 -80 45 -21 109 -51 142 -66 33 -15 96 -44 140 -65 44 -21 107 -50 140 -65 76 -35 150 -69 298 -139 65 -31 120 -56 123 -56 2 0 44 -18 92 -41 93 -44 153 -72 245 -113 31 -14 83 -38 115 -52 103 -47 135 -61 257 -114 129 -55 128 -55 225 -97 75 -32 154 -37 210 -11 19 9 69 31 110 48 90 38 121 51 180 77 25 11 70 30 100 43 30 12 80 34 110 47 30 14 69 31 85 38 17 7 51 22 76 34 25 12 49 21 52 21 3 0 44 18 91 40 47 22 87 40 91 40 3 0 45 18 93 41 99 47 167 78 232 107 78 34 133 59 190 85 30 14 98 44 150 67 52 23 99 46 105 51 5 5 15 9 22 9 6 0 70 27 140 61 70 33 146 69 168 79 22 10 81 37 130 60 110 51 172 80 250 115 68 31 171 79 295 137 82 39 107 50 195 88 80 34 141 53 191 57 l51 5 16 -17 c10 -9 17 -26 17 -38 0 -12 8 -105 17 -207 l16 -185 4 -4507 4 -4506 16 -14 16 -13 1121 0 c617 0 1133 3 1148 8 17 4 30 18 38 39 8 23 15 218 21 658 5 344 14 848 20 1120 16 732 24 8159 9 8905 -12 604 -18 727 -36 745 -16 16 -327 29 -859 35 -300 4 -486 2 -495 -4z"/></g></g></g>
+          <g class="entrada__letra" style="--i:3"><g transform="scale(.25)"><g transform="translate(0.000000,1180.000000) scale(0.100000,-0.100000)"><path d="M34235 11649 c-49 -5 -95 -15 -102 -22 -7 -7 -19 -53 -25 -102 -17 -121 -17 -1447 0 -3110 12 -1236 25 -3253 42 -6598 6 -1213 11 -1642 19 -1650 9 -9 301 -12 1131 -12 l1119 0 12 12 c8 8 13 69 15 185 3 95 9 326 14 513 6 187 15 950 20 1695 6 745 15 1558 20 1805 6 248 15 700 20 1005 9 536 27 851 49 873 18 18 464 26 1346 25 1073 0 1632 -9 1662 -26 l21 -12 6 -87 c4 -49 11 -133 17 -188 6 -57 15 -525 19 -1090 l9 -990 15 -105 c9 -58 16 -135 16 -172 0 -36 9 -112 20 -168 11 -56 20 -118 20 -139 0 -20 7 -64 16 -96 8 -33 22 -96 29 -140 25 -141 45 -239 59 -285 8 -25 17 -75 20 -112 4 -36 11 -79 16 -95 5 -15 16 -80 24 -143 8 -63 20 -149 25 -190 6 -41 15 -113 21 -160 37 -298 76 -591 100 -745 12 -79 43 -269 59 -360 6 -33 16 -89 22 -125 5 -36 19 -104 30 -151 10 -47 19 -97 19 -111 0 -14 9 -54 20 -88 11 -34 20 -76 20 -92 0 -15 9 -54 20 -85 11 -32 20 -71 20 -88 0 -17 6 -40 14 -51 l14 -19 489 -3 c268 -1 782 1 1141 5 l653 8 9 15 c26 40 30 89 16 182 -8 51 -17 126 -21 167 -4 40 -11 85 -16 98 -5 14 -14 66 -19 115 -5 49 -16 119 -24 156 -8 37 -19 105 -25 152 -6 47 -16 121 -21 165 -6 44 -19 134 -30 200 -11 66 -24 155 -30 198 -25 192 -32 239 -51 342 -10 61 -19 127 -19 147 0 20 -9 82 -20 138 -11 56 -20 116 -20 133 0 18 -9 82 -19 142 -11 61 -24 144 -30 185 -19 129 -31 203 -46 265 -8 33 -19 98 -25 145 -5 47 -17 110 -25 140 -8 30 -15 71 -15 90 0 19 -10 78 -21 130 l-19 95 -6 410 c-6 413 7 1025 27 1225 30 315 54 2704 44 4484 l-7 1429 -72 75 c-39 41 -101 94 -137 118 -91 59 -321 174 -349 174 -6 0 -28 9 -48 19 -77 40 -276 86 -432 101 -57 6 -152 16 -210 24 -237 32 -533 39 -1332 30 -909 -11 -1946 -11 -3848 -3 -762 3 -1425 2 -1475 -2z m4770 -1074 c259 -3 496 -8 528 -12 l58 -6 21 -41 21 -41 9 -250 c12 -311 2 -2658 -11 -2778 -12 -110 -25 -131 -93 -148 l-53 -14 -1405 0 -1405 0 -53 14 c-61 15 -77 34 -86 106 -21 157 -47 1888 -39 2537 l8 558 27 26 26 27 94 9 c101 10 1186 24 1618 21 146 -1 477 -5 735 -8z"/></g></g></g>
+        </svg>
+      </div>
+      <p class="entrada__frase" lang="en">Luxury Live Music Experience</p>
+      <p class="entrada__sub" lang="en">Live Music</p>
+    </div>
+  </div>
+
+  <header class="cabecera" id="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#inicio" class="cabecera__logo" aria-label="NUMA, ir al inicio"><img src="assets/img/numa-logo-oro.svg" alt="" width="444" height="122"></a>
+      <nav class="cabecera__nav" aria-label="Secciones">
+        <a href="#brecha">El momento</a>
+        <a href="#servicios">Eventos</a>
+        <a href="#por-que">Por qué NUMA</a>
+        <a href="#videos">Videos</a>
+        <a href="#galeria">En vivo</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a href="#contacto" class="boton boton--linea boton--chico cabecera__cta" data-cta="header"><span>Cotiza<span class="cta-resto"> tu fecha</span></span></a>
+      <button type="button" class="cabecera__menu" id="menu-boton" aria-expanded="false" aria-controls="menu"><span class="cabecera__menu-txt">Menú</span><span class="cabecera__menu-icono" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__nav" aria-label="Menú principal">
+      <a href="#brecha" style="--i:0">El momento</a>
+      <a href="#servicios" style="--i:1">Eventos</a>
+      <a href="#por-que" style="--i:2">Por qué NUMA</a>
+      <a href="#videos" style="--i:3">Videos</a>
+      <a href="#galeria" style="--i:4">En vivo</a>
+      <a href="#preguntas" style="--i:5">Preguntas</a>
+      <a href="#contacto" style="--i:6" data-cta="menu">Cotiza tu fecha</a>
+    </nav>
+    <p class="menu__wa"><a href="https://wa.me/523316378504?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="menu_wa_1"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>+52 33 1637 8504</a><a href="https://wa.me/523335021853?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="menu_wa_2"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>+52 33 3502 1853</a></p>
+    <ul class="redes redes--menu"><li><a href="https://www.instagram.com/_numamusic?lqvp=MnV5YW52dngzaGYw" target="_blank" rel="noopener noreferrer" data-cta="menu_ig" class="red red--ig"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram<span class="oculto-lector"> de NUMA</span></span></a></li><li><a href="https://www.tiktok.com/@numa_music1?_r=1&amp;_t=ZS-9Bqw6Z54cD7" target="_blank" rel="noopener noreferrer" data-cta="menu_tiktok" class="red red--tiktok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok<span class="oculto-lector"> de NUMA</span></span></a></li><li><a href="https://www.facebook.com/share/19p6Dfw7f9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-cta="menu_facebook" class="red red--facebook"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg><span>Facebook<span class="oculto-lector"> de NUMA</span></span></a></li></ul>
+    <p class="menu__frase" lang="en">Luxury Live Music Experience</p>
+  </div>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- ═══ PORTADA ═══ -->
+    <section class="portada" id="inicio" aria-labelledby="portada-titulo">
+      <div class="portada__foto">
+        <picture>
+          <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/fotos/hero-movil-480.avif 480w, assets/img/fotos/hero-movil-840.avif 840w, assets/img/fotos/hero-movil-1260.avif 1260w" sizes="100vw" width="480" height="343">
+          <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/fotos/hero-movil-480.webp 480w, assets/img/fotos/hero-movil-840.webp 840w, assets/img/fotos/hero-movil-1260.webp 1260w" sizes="100vw" width="480" height="343">
+          <source type="image/avif" srcset="assets/img/fotos/hero-960.avif 960w, assets/img/fotos/hero-1600.avif 1600w, assets/img/fotos/hero-2400.avif 2400w" sizes="100vw">
+          <source type="image/webp" srcset="assets/img/fotos/hero-960.webp 960w, assets/img/fotos/hero-1600.webp 1600w, assets/img/fotos/hero-2400.webp 2400w" sizes="100vw">
+          <img src="assets/img/fotos/hero-960.jpg" alt="NUMA band, banda para eventos: sus cuatro integrantes tocando en el estudio, frente a una cortina roja" width="960" height="540" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="portada__video" data-fondo data-src-ancho="assets/video/portada-1080.mp4" data-src-medio="assets/video/portada-720.mp4" data-src-cuadro="assets/video/portada-cuadro.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <button type="button" class="sonido sonido--portada" data-sonido-portada data-cta="sonido_portada" data-sonando="0" hidden><svg class="icono i-mudo" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="icono i-sonido" aria-hidden="true"><use href="#i-sonido"/></svg><span data-sonido-texto>Escuchar</span></button>
+      <div class="contenedor portada__texto">
+        <p class="ceja ceja--centro portada__ceja"><span>Banda para eventos</span> <span class="portada__punto" aria-hidden="true">·</span> <span>Guadalajara y todo México</span></p>
+        <h1 class="portada__titulo" id="portada-titulo" lang="en" data-anima="portada" data-manual><span class="linea">Luxury Live </span><span class="linea"><em>Music Experience</em></span></h1>
+        <p class="portada__sub">La banda que convierte tu boda, tu marca o tu fiesta en una noche que se recuerda.</p>
+        <div class="portada__acciones">
+          <div class="portada__principal">
+            <a href="#contacto" class="boton boton--solido" data-cta="hero">Cotiza tu fecha</a>
+            <a href="https://www.instagram.com/_numamusic?lqvp=MnV5YW52dngzaGYw" class="boton-ig" target="_blank" rel="noopener noreferrer" data-cta="hero_ig" aria-label="Instagram de NUMA (se abre en una pestaña nueva)" title="Instagram de NUMA"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg></a>
+          </div>
+          <a href="#servicios" class="enlace">Explora los eventos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EL MOMENTO: al desplazarse, el teléfono se endereza, toma color y termina reproduciéndose solo ═══ -->
+    <section class="momento" id="brecha" aria-labelledby="momento-titulo" data-momento data-paso="3">
+      <div class="momento__fijo">
+        <div class="momento__texto">
+          <div class="momento__columna">
+            <p class="ceja">El momento</p>
+            <h2 class="titulo momento__titulo" id="momento-titulo" data-anima="mascara"><span class="linea">Tu evento ya se ve increíble.</span> <span class="linea"><em>Haz que suene increíble.</em></span></h2>
+            <ol class="momento__pasos">
+              <li class="paso" data-n="0"><p data-anima="parrafo" data-manual>El lugar, la mesa, los invitados: <strong>cada detalle ya habla de ti.</strong></p></li>
+              <li class="paso" data-n="1"><p data-anima="parrafo" data-manual>La música marca el pulso: <strong>la llegada, el brindis, el primer baile y el último aplauso.</strong></p></li>
+              <li class="paso" data-n="2"><p data-anima="parrafo" data-manual>Una playlist acompaña. <strong>Una banda en vivo transforma el ambiente.</strong></p></li>
+              <li class="paso" data-n="3"><p data-anima="parrafo" data-manual><strong>Con NUMA la pista cobra vida:</strong> voz, guitarra, bajo y batería tocando para tu gente.</p></li>
+            </ol>
+            <div class="momento__avance" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <a href="#contacto" class="boton boton--oscuro momento__cta" data-cta="momento">Quiero a NUMA en mi evento</a>
+          </div>
+        </div>
+        <div class="momento__escena">
+          <p class="escena__sello" aria-hidden="true">Así se siente NUMA</p>
+          <div class="estudio" aria-hidden="true" data-estudio>
+            <div class="disco"><span class="disco__acetato"></span><svg class="disco__giro" viewBox="0 0 400 400"><g class="disco__rayones"><circle cx="200" cy="200" r="186" stroke-dasharray="70 520" stroke-dashoffset="0"/><circle cx="200" cy="200" r="171" stroke-dasharray="34 420" stroke-dashoffset="160"/><circle cx="200" cy="200" r="158" stroke-dasharray="110 390" stroke-dashoffset="330"/><circle cx="200" cy="200" r="139" stroke-dasharray="22 300" stroke-dashoffset="40"/><circle cx="200" cy="200" r="124" stroke-dasharray="64 260" stroke-dashoffset="210"/><circle cx="200" cy="200" r="106" stroke-dasharray="18 200" stroke-dashoffset="90"/></g><g class="disco__etiqueta"><circle cx="200" cy="200" r="82" class="e-papel"/><circle cx="200" cy="200" r="76" class="e-filo"/><circle cx="200" cy="200" r="46" class="e-filo e-filo--fino"/><path id="e-arriba" fill="none" d="M139 200a61 61 0 0 1 122 0"/><path id="e-abajo" fill="none" d="M133 200a67 67 0 0 0 134 0"/><text class="e-nombre"><textPath href="#e-arriba" startOffset="50%" text-anchor="middle">N U M A</textPath></text><text class="e-lema"><textPath href="#e-abajo" startOffset="50%" text-anchor="middle">LUXURY LIVE MUSIC EXPERIENCE</textPath></text><text class="e-dato" x="165" y="196" text-anchor="middle">33⅓</text><text class="e-dato e-dato--chico" x="165" y="208" text-anchor="middle">RPM</text><text class="e-dato" x="235" y="196" text-anchor="middle">LADO</text><text class="e-dato e-dato--chico" x="235" y="210" text-anchor="middle">A</text><circle cx="200" cy="200" r="9" class="e-eje"/><circle cx="200" cy="200" r="3.6" class="e-hoyo"/></g></svg><span class="disco__brillo"></span></div>
+            <div class="feed" data-feed></div>
+            <div class="celular" data-celular data-pantalla="perfil">
+              <span class="celular__cuerpo"><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>
+              <span class="celular__boton celular__boton--a"></span><span class="celular__boton celular__boton--b"></span><span class="celular__boton celular__boton--c"></span>
+              <div class="celular__pantalla">
+                <div class="app app--perfil">
+                  <div class="p-barra"><b>_numamusic <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></b><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+                  <div class="p-cab"><span class="p-avatar" data-toca="avatar"><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy"></span><p><b>NUMA</b><span>Banda en vivo · Pop-Funk</span></p></div>
+                  <p class="p-bio"><em lang="en">Luxury Live Music Experience</em><span>Voz · Guitarra · Bajo · Batería</span><u>Cotiza tu fecha ↓</u></p>
+                  <p class="p-botones"><span>Seguir</span><span>Mensaje</span><span class="p-cotizar">Cotizar</span></p>
+                  <p class="p-gusta"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg>Les gusta a <b>invitada.feliz</b> y otras personas</p>
+                  <div class="p-destacadas"><span style="--k:0"><i><picture><source type="image/avif" srcset="assets/img/fotos/tel-1-240.avif 240w, assets/img/fotos/tel-1-480.avif 480w" sizes="56px"><source type="image/webp" srcset="assets/img/fotos/tel-1-240.webp 240w, assets/img/fotos/tel-1-480.webp 480w" sizes="56px"><img src="assets/img/fotos/tel-1-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></i>Bodas</span><span style="--k:1"><i><picture><source type="image/avif" srcset="assets/img/fotos/tel-5-240.avif 240w, assets/img/fotos/tel-5-480.avif 480w" sizes="56px"><source type="image/webp" srcset="assets/img/fotos/tel-5-240.webp 240w, assets/img/fotos/tel-5-480.webp 480w" sizes="56px"><img src="assets/img/fotos/tel-5-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></i>Eventos</span><span style="--k:2"><i><picture><source type="image/avif" srcset="assets/img/fotos/tel-7-240.avif 240w, assets/img/fotos/tel-7-480.avif 480w" sizes="56px"><source type="image/webp" srcset="assets/img/fotos/tel-7-240.webp 240w, assets/img/fotos/tel-7-480.webp 480w" sizes="56px"><img src="assets/img/fotos/tel-7-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></i>Fiestas</span><span style="--k:3"><i><picture><source type="image/avif" srcset="assets/img/fotos/tel-8-240.avif 240w, assets/img/fotos/tel-8-480.avif 480w" sizes="56px"><source type="image/webp" srcset="assets/img/fotos/tel-8-240.webp 240w, assets/img/fotos/tel-8-480.webp 480w" sizes="56px"><img src="assets/img/fotos/tel-8-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></i>En vivo</span></div>
+                  <div class="p-pestanas"><span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 18c1-2.4 2.6-3.4 4.5-3.4s3.5 1 4.5 3.4"/></svg></span></div>
+                  <div class="p-fotos"><span style="--k:0"><picture><source type="image/avif" srcset="assets/img/fotos/tel-1-240.avif 240w, assets/img/fotos/tel-1-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-1-240.webp 240w, assets/img/fotos/tel-1-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-1-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:1"><picture><source type="image/avif" srcset="assets/img/fotos/tel-2-240.avif 240w, assets/img/fotos/tel-2-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-2-240.webp 240w, assets/img/fotos/tel-2-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-2-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:2"><picture><source type="image/avif" srcset="assets/img/fotos/tel-3-240.avif 240w, assets/img/fotos/tel-3-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-3-240.webp 240w, assets/img/fotos/tel-3-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-3-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:3"><picture><source type="image/avif" srcset="assets/img/fotos/tel-4-240.avif 240w, assets/img/fotos/tel-4-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-4-240.webp 240w, assets/img/fotos/tel-4-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-4-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:4" class="p-reel" data-toca="post"><picture><source type="image/avif" srcset="assets/img/fotos/tel-5-240.avif 240w, assets/img/fotos/tel-5-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-5-240.webp 240w, assets/img/fotos/tel-5-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-5-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture><i><svg viewBox="0 0 24 24" class="r"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></span><span style="--k:5"><picture><source type="image/avif" srcset="assets/img/fotos/tel-6-240.avif 240w, assets/img/fotos/tel-6-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-6-240.webp 240w, assets/img/fotos/tel-6-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-6-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:6"><picture><source type="image/avif" srcset="assets/img/fotos/tel-7-240.avif 240w, assets/img/fotos/tel-7-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-7-240.webp 240w, assets/img/fotos/tel-7-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-7-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:7"><picture><source type="image/avif" srcset="assets/img/fotos/tel-8-240.avif 240w, assets/img/fotos/tel-8-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-8-240.webp 240w, assets/img/fotos/tel-8-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-8-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span><span style="--k:8"><picture><source type="image/avif" srcset="assets/img/fotos/tel-9-240.avif 240w, assets/img/fotos/tel-9-480.avif 480w" sizes="96px"><source type="image/webp" srcset="assets/img/fotos/tel-9-240.webp 240w, assets/img/fotos/tel-9-480.webp 480w" sizes="96px"><img src="assets/img/fotos/tel-9-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture></span></div>
+                  <div class="p-tabs"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.2v-5.5H9.2V20H4Z" class="r"/></svg><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.8 4.8"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy"></div>
+                </div>
+                <div class="app app--historias">
+                  <div class="historia"><picture><source type="image/avif" srcset="assets/img/fotos/tel-historia-360.avif 360w, assets/img/fotos/tel-historia-720.avif 720w" sizes="300px"><source type="image/webp" srcset="assets/img/fotos/tel-historia-360.webp 360w, assets/img/fotos/tel-historia-720.webp 720w" sizes="300px"><img src="assets/img/fotos/tel-historia-360.jpg" alt="" width="360" height="720" loading="lazy" decoding="async"></picture><span class="h-sticker">Así suena en vivo ✨</span></div>
+                  <div class="historia"><picture><source type="image/avif" srcset="assets/img/fotos/tel-historia-2-360.avif 360w, assets/img/fotos/tel-historia-2-720.avif 720w" sizes="300px"><source type="image/webp" srcset="assets/img/fotos/tel-historia-2-360.webp 360w, assets/img/fotos/tel-historia-2-720.webp 720w" sizes="300px"><img src="assets/img/fotos/tel-historia-2-360.jpg" alt="" width="360" height="720" loading="lazy" decoding="async"></picture><span class="h-sticker">Pop-funk 🎶</span></div>
+                  <div class="historia"><picture><source type="image/avif" srcset="assets/img/fotos/tel-historia-3-360.avif 360w, assets/img/fotos/tel-historia-3-720.avif 720w" sizes="300px"><source type="image/webp" srcset="assets/img/fotos/tel-historia-3-360.webp 360w, assets/img/fotos/tel-historia-3-720.webp 720w" sizes="300px"><img src="assets/img/fotos/tel-historia-3-360.jpg" alt="" width="360" height="720" loading="lazy" decoding="async"></picture><span class="h-sticker h-sticker--oro">Aparta tu fecha ↗</span></div>
+                  <div class="h-barras"><i></i><i></i><i></i></div>
+                  <div class="h-cab"><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy"><b>_numamusic</b><span>en vivo</span></div>
+                  <div class="h-pie"><span>Enviar mensaje</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 3 10l7.3 2.7L13 20.5 21 3ZM10.3 12.7 21 3"/></svg></div>
+                </div>
+                <div class="app app--reel">
+                  <video class="reel__video" data-fondo data-poster="assets/video/reel-sesion-poster.webp" data-src="assets/video/reel-sesion.mp4" width="720" height="1280" muted loop playsinline preload="none" disablepictureinpicture></video>
+                  <span class="r-latido"><svg viewBox="0 0 24 24" class="r"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg></span>
+                  <p class="r-top">Reels</p>
+                  <div class="r-riel"><span class="r-like"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg></span><span class="r-com" data-toca="comentar"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/></svg></span><svg viewBox="0 0 24 24"><path d="M21 3 3 10l7.3 2.7L13 20.5 21 3ZM10.3 12.7 21 3"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span class="r-disco"><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy"></span></div>
+                  <p class="r-pie"><b><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy">_numamusic<em>Seguir</em></b><span>Sesión en vivo</span><small>♫ Mónaco · versión de NUMA</small></p>
+                  <p class="r-vivo"><span style="--k:0"><b>invitada.feliz</b> ¡Qué voz! 🎤🔥</span><span style="--k:1"><b>novios.jardin</b> ¿Tienen libre en mayo? 💍</span><span style="--k:2"><b>fan.del.groove</b> Ese bajo 🎸👏</span><span style="--k:3"><b>equipo.eventos</b> Info para evento de empresa 🙋</span></p>
+                  <div class="r-hoja"><p class="r-hoja__t">Comentarios</p><ul><li style="--k:0"><i style="--uc:#C2410C">I</i><span><b>invitada.feliz</b>¡Qué voz! 🎤🔥</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg></li><li style="--k:1"><i style="--uc:#7A4FD6">N</i><span><b>novios.jardin</b>¿Tienen libre en mayo? 💍</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg></li><li style="--k:2"><i style="--uc:#0B7A6F">F</i><span><b>fan.del.groove</b>Ese bajo 🎸👏</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg></li><li style="--k:3"><i style="--uc:#1864AB">E</i><span><b>equipo.eventos</b>Info para evento de empresa 🙋</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.4c0 5.4-7.5 10-7.5 10Z"/></svg></li></ul><p class="r-hoja__in"><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy"><span><em>¡Quiero cotizar! ✨</em></span><b>Publicar</b></p></div>
+                  <span class="r-barra"><i></i></span>
+                </div>
+                <div class="app app--inicio">
+                  <div class="w-fila">
+                    <div class="widget widget--agenda"><small data-hoy-largo></small><b data-hoy-dia></b><span><em></em>Tu evento</span><span><em></em>NUMA en vivo</span></div>
+                    <div class="widget widget--musica"><picture><source type="image/avif" srcset="assets/img/fotos/tel-4-240.avif 240w, assets/img/fotos/tel-4-480.avif 480w" sizes="120px"><source type="image/webp" srcset="assets/img/fotos/tel-4-240.webp 240w, assets/img/fotos/tel-4-480.webp 480w" sizes="120px"><img src="assets/img/fotos/tel-4-240.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></picture><p><small>NUMA</small><b lang="en">Live Music</b></p><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+                  </div>
+                  <div class="apps"><span class="ico ico--fotos"><i><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#F7B500" opacity=".9" transform="rotate(0 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#F28C00" opacity=".9" transform="rotate(45 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#E8453C" opacity=".9" transform="rotate(90 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#CC3B9E" opacity=".9" transform="rotate(135 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#7A4FD6" opacity=".9" transform="rotate(180 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#3B82E8" opacity=".9" transform="rotate(225 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#33B4E3" opacity=".9" transform="rotate(270 12 12)"/><ellipse cx="12" cy="7.3" rx="2.5" ry="4.4" fill="#46C35B" opacity=".9" transform="rotate(315 12 12)"/></svg></i><small>Fotos</small></span><span class="ico ico--camara"><i><svg viewBox="0 0 24 24"><path d="M4 8.2h3.2L8.8 6h6.4l1.6 2.2H20V18H4Z" fill="#2C2C31"/><circle cx="12" cy="12.8" r="3.3" fill="#9A9AA2"/><circle cx="12" cy="12.8" r="2" fill="#2C2C31"/></svg></i><small>Cámara</small></span><span class="ico ico--mapas"><i><svg viewBox="0 0 24 24"><path d="M-1 17 25 7" stroke="#fff" stroke-width="2.6"/><path d="M8-1 14 25" stroke="#FFE38A" stroke-width="2.2"/><path d="M15.5 5.5a3.4 3.4 0 0 1 3.4 3.4c0 2.6-3.4 5.6-3.4 5.6s-3.4-3-3.4-5.6a3.4 3.4 0 0 1 3.4-3.4Z" fill="#FF3B30"/><circle cx="15.5" cy="8.9" r="1.2" fill="#fff"/></svg></i><small>Mapas</small></span><span class="ico ico--musica"><i><svg viewBox="0 0 24 24"><path d="M9.5 16.5V6.8l8-1.8v9.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.6" cy="16.6" r="2.2" fill="#fff"/><circle cx="15.6" cy="14.7" r="2.2" fill="#fff"/></svg></i><small>Música</small></span><span class="ico ico--notas"><i><svg viewBox="0 0 24 24"><path d="M6 11h12M6 14h12M6 17h8" stroke="#B9B9C2" stroke-width="1.3" stroke-linecap="round"/></svg></i><small>Notas</small></span><span class="ico ico--reloj"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="#fff"/><path d="M12 6.5V12l3.6 2.2" stroke="#111" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M12 12 8.8 16" stroke="#FF9500" stroke-width=".9" stroke-linecap="round"/><circle cx="12" cy="12" r="1" fill="#111"/></svg></i><small>Reloj</small></span><span class="ico ico--ajustes"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="#3A3D45" stroke-width="2.6" stroke-dasharray="2.1 1.35"/><circle cx="12" cy="12" r="4.4" fill="#3A3D45"/><circle cx="12" cy="12" r="2" fill="#A9ADB6"/></svg></i><small>Ajustes</small></span><span class="ico ico--tel"><i><svg viewBox="0 0 24 24"><path d="M7.2 5h2.4l1.3 3.7-1.8 1.2a10 10 0 0 0 5 5l1.2-1.8 3.7 1.3v2.4a1.8 1.8 0 0 1-2 1.8A14 14 0 0 1 5.4 7a1.8 1.8 0 0 1 1.8-2Z" fill="#fff"/></svg></i><small>Teléfono</small></span></div>
+                  <p class="buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.8 4.8"/></svg>Buscar</p>
+                  <div class="dock"><span class="ico ico--social"><i><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.1" cy="7.9" r="1.1" fill="#fff"/></svg></i></span><span class="ico ico--web"><i data-toca="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#1F83F5"/><path d="m16.8 7.2-3.4 6.2-2.8-2.8Z" fill="#FF3B30"/><path d="m7.2 16.8 3.4-6.2 2.8 2.8Z" fill="#fff"/></svg></i></span><span class="ico ico--cal"><i data-toca="cal"><small data-hoy-sem></small><b data-hoy-dia></b></i></span><span class="ico ico--msj"><i><svg viewBox="0 0 24 24"><path d="M12 5.2c4.4 0 7.8 2.7 7.8 6.2s-3.4 6.2-7.8 6.2c-.8 0-1.6-.1-2.3-.3L6 19l.9-3.3c-1.6-1.1-2.7-2.6-2.7-4.3 0-3.5 3.4-6.2 7.8-6.2Z" fill="#fff"/></svg></i></span></div>
+                </div>
+                <div class="app app--web">
+                  <div class="web__vista"><div class="web__pagina" data-pagina>
+                    <div class="web__hero"><picture><source type="image/avif" srcset="assets/img/fotos/hero-movil-480.avif 480w, assets/img/fotos/hero-movil-840.avif 840w, assets/img/fotos/hero-movil-1260.avif 1260w" sizes="300px"><source type="image/webp" srcset="assets/img/fotos/hero-movil-480.webp 480w, assets/img/fotos/hero-movil-840.webp 840w, assets/img/fotos/hero-movil-1260.webp 1260w" sizes="300px"><img src="assets/img/fotos/hero-movil-480.jpg" alt="" width="480" height="343" loading="lazy" decoding="async"></picture><img class="web__logo" src="assets/img/numa-logo-oro.svg" alt="" width="444" height="122" loading="lazy"><p><b lang="en">Luxury Live <em>Music Experience</em></b><span>Voz, guitarra, bajo y batería</span><u>Cotiza tu fecha</u></p></div>
+                    <div class="web__bloque"><small>Eventos</small><b>Para cada <em>ocasión</em></b><div class="web__cartas"><span><picture><source type="image/avif" srcset="assets/img/fotos/panel-bodas-movil-600.avif 600w, assets/img/fotos/panel-bodas-movil-1000.avif 1000w" sizes="120px"><source type="image/webp" srcset="assets/img/fotos/panel-bodas-movil-600.webp 600w, assets/img/fotos/panel-bodas-movil-1000.webp 1000w" sizes="120px"><img src="assets/img/fotos/panel-bodas-movil-600.jpg" alt="" width="600" height="900" loading="lazy" decoding="async"></picture><b>Bodas</b></span><span><picture><source type="image/avif" srcset="assets/img/fotos/panel-marcas-movil-600.avif 600w, assets/img/fotos/panel-marcas-movil-1000.avif 1000w" sizes="120px"><source type="image/webp" srcset="assets/img/fotos/panel-marcas-movil-600.webp 600w, assets/img/fotos/panel-marcas-movil-1000.webp 1000w" sizes="120px"><img src="assets/img/fotos/panel-marcas-movil-600.jpg" alt="" width="600" height="900" loading="lazy" decoding="async"></picture><b>Corporativos</b></span><span><picture><source type="image/avif" srcset="assets/img/fotos/panel-fiestas-movil-600.avif 600w, assets/img/fotos/panel-fiestas-movil-1000.avif 1000w" sizes="120px"><source type="image/webp" srcset="assets/img/fotos/panel-fiestas-movil-600.webp 600w, assets/img/fotos/panel-fiestas-movil-1000.webp 1000w" sizes="120px"><img src="assets/img/fotos/panel-fiestas-movil-600.jpg" alt="" width="600" height="750" loading="lazy" decoding="async"></picture><b>Fiestas</b></span><span><picture><source type="image/avif" srcset="assets/img/fotos/panel-noches-movil-600.avif 600w, assets/img/fotos/panel-noches-movil-1000.avif 1000w" sizes="120px"><source type="image/webp" srcset="assets/img/fotos/panel-noches-movil-600.webp 600w, assets/img/fotos/panel-noches-movil-1000.webp 1000w" sizes="120px"><img src="assets/img/fotos/panel-noches-movil-600.jpg" alt="" width="600" height="900" loading="lazy" decoding="async"></picture><b>Hoteles</b></span></div></div>
+                    <div class="web__bloque web__bloque--claro"><small>En vivo</small><b>Así se <em>vive</em></b><div class="web__fotos"><picture><source type="image/avif" srcset="assets/img/fotos/car-02-600.avif 600w, assets/img/fotos/car-02-1200.avif 1200w" sizes="110px"><source type="image/webp" srcset="assets/img/fotos/car-02-600.webp 600w, assets/img/fotos/car-02-1200.webp 1200w" sizes="110px"><img src="assets/img/fotos/car-02-600.jpg" alt="" width="600" height="900" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/fotos/car-05-600.avif 600w, assets/img/fotos/car-05-1200.avif 1200w" sizes="110px"><source type="image/webp" srcset="assets/img/fotos/car-05-600.webp 600w, assets/img/fotos/car-05-1200.webp 1200w" sizes="110px"><img src="assets/img/fotos/car-05-600.jpg" alt="" width="600" height="900" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/fotos/car-06-600.avif 600w, assets/img/fotos/car-06-1200.avif 1200w" sizes="110px"><source type="image/webp" srcset="assets/img/fotos/car-06-600.webp 600w, assets/img/fotos/car-06-1200.webp 1200w" sizes="110px"><img src="assets/img/fotos/car-06-600.jpg" alt="" width="600" height="900" loading="lazy" decoding="async"></picture></div></div>
+                    <div class="web__bloque"><small>Cotiza tu fecha</small><b>Hagamos que <em>suene</em></b><p class="web__wa"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>+52 33 1637 8504</p><p class="web__wa"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>+52 33 3502 1853</p></div>
+                    <p class="web__redes"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg></p><p class="web__pie">NUMA · Luxury Live Music Experience</p>
+                  </div></div>
+                  <div class="safari"><p><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2" class="r"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>NUMA · Sitio oficial</p><span><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.2l4-3.7 4 3.7M7 10.5H5.5v10h13v-10H17"/></svg><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 4 5v13.5c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5Zm0 0V20"/></svg><svg viewBox="0 0 24 24"><rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M16.5 20.5H6a2.5 2.5 0 0 1-2.5-2.5V7.5"/></svg></span></div>
+                </div>
+                <div class="app app--calendario">
+                  <div class="c-top"><span><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg><i data-ano></i></span><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.8 4.8"/></svg><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></div>
+                  <p class="c-mes" data-mes></p>
+                  <div class="c-semana"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div>
+                  <div class="c-dias" data-dias></div>
+                  <p class="c-sub">Tu evento, paso a paso</p>
+                  <ul class="c-lista"><li style="--k:0;--c:#25A35A"><i></i><span><b>Escríbenos tu fecha</b><small>Por WhatsApp o con el formulario</small></span></li><li style="--k:1;--c:#B98A1E"><i></i><span><b>Recibe tu cotización</b><small>Según fecha, lugar y horario</small></span></li><li style="--k:2;--c:#7A4FD6"><i></i><span><b>Elige tus momentos</b><small>Llegada, brindis o baile</small></span></li><li style="--k:3;--c:#C2273C"><i></i><span><b>NUMA en vivo</b><small>Tu gran noche</small></span></li></ul>
+                </div>
+                <p class="noti" data-noti-caja><img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy"><span><b>NUMA</b><small data-noti-texto>Cuéntanos tu fecha</small></span><em>ahora</em></p>
+                <div class="estado"><b>21:00</b><span><svg viewBox="0 0 24 24"><path d="M3 17h2v3H3zM8 14h2v6H8zM13 10h2v10h-2zM18 6h2v14h-2z" class="r"/></svg><svg viewBox="0 0 24 24"><path d="M12 19.5 9.6 17a3.4 3.4 0 0 1 4.8 0ZM6 13.4a8.5 8.5 0 0 1 12 0l-1.5 1.5a6.4 6.4 0 0 0-9 0ZM2.5 9.9a13.4 13.4 0 0 1 19 0L20 11.4a11.3 11.3 0 0 0-16 0Z" class="r"/></svg><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="3"/><rect x="4" y="9" width="12" height="6" rx="1.4" class="r"/><path d="M22 10.5v3"/></svg></span></div>
+                <span class="dedo" data-dedo></span>
+                <span class="celular__casa"></span>
+              </div>
+            </div>
+            <div class="reacciones" data-reacciones></div>
+          </div>
+          <div class="escena__base">
+            <p class="escena__rotulo" aria-hidden="true"><span data-s="perfil">Conoce a la banda</span><span data-s="vivo">Siente el en vivo</span><span data-s="web">Todo en un lugar</span><span data-s="calendario">Agenda tu momento</span><span data-s="final">Tu evento, en vivo</span></p>
+            <button type="button" class="escena__sonido" data-tour-sonido data-cta="sonido_telefono" aria-label="Escuchar el video del teléfono"><svg class="icono i-mudo" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="icono i-sonido" aria-hidden="true"><use href="#i-sonido"/></svg></button>
+            <button type="button" class="escena__pausa" data-tour-pausa aria-label="Pausar la demostración del teléfono"><svg class="icono i-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icono i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ LA EXPERIENCIA: cada línea entra a su tiempo conforme avanza el desplazamiento ═══ -->
+    <section class="experiencia" id="vision" aria-labelledby="experiencia-titulo" data-experiencia>
+      <div class="experiencia__fijo">
+        <span class="experiencia__aro" aria-hidden="true"></span>
+        <div class="contenedor contenedor--estrecho experiencia__centro">
+          <span class="experiencia__hilo" aria-hidden="true"></span>
+          <p class="ceja ceja--centro">La experiencia NUMA</p>
+          <h2 class="experiencia__cita" id="experiencia-titulo" data-anima="voltea" data-manual>La decoración se admira, la cena se disfruta, <em>la música se recuerda.</em></h2>
+          <span class="experiencia__raya" aria-hidden="true"><i></i></span>
+          <div class="experiencia__dos">
+            <p class="lado lado--izq" data-anima="parrafo" data-manual>Por eso cuidamos lo que tus invitados van a notar: <strong>cómo suena y cómo se ve la banda</strong> en tu espacio.</p>
+            <p class="lado lado--der" data-anima="parrafo" data-manual><strong>Voz, guitarra, bajo y batería</strong> con energía pop-funk para levantar a la gente de su lugar y regalarle a tu celebración su mejor momento.</p>
+          </div>
+          <p class="experiencia__accion"><a href="#contacto" class="boton boton--oscuro" data-cta="experiencia">Diseñemos tu momento</a></p>
+        </div>
+        <div class="experiencia__cinta" data-cinta lang="en"><div class="cinta__pista" aria-hidden="true"><p><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i></p><p><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i><span>Live Music</span><i>✦</i><span>Luxury Experience</span><i>✦</i><span>Pop-Funk en vivo</span><i>✦</i></p></div><button type="button" class="cinta__pausa" data-cinta-pausa lang="es-MX" aria-label="Pausar la cinta"><svg class="icono i-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icono i-play" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- ═══ EVENTOS: se abre un telón de terciopelo y cada ocasión es un capítulo a pantalla completa ═══ -->
+    <section class="eventos" id="servicios" aria-labelledby="eventos-titulo">
+      <div class="telon" data-telon>
+        <div class="telon__fijo">
+          <div class="telon__marco">
+            <picture class="telon__escena">
+              <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/fotos/telon-movil-600.avif 600w, assets/img/fotos/telon-movil-1000.avif 1000w" sizes="100vw" width="600" height="1067">
+              <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/fotos/telon-movil-600.webp 600w, assets/img/fotos/telon-movil-1000.webp 1000w" sizes="100vw" width="600" height="1067">
+              <source type="image/avif" srcset="assets/img/fotos/telon-1280.avif 1280w, assets/img/fotos/telon-2000.avif 2000w" sizes="100vw">
+              <source type="image/webp" srcset="assets/img/fotos/telon-1280.webp 1280w, assets/img/fotos/telon-2000.webp 2000w" sizes="100vw">
+              <img src="assets/img/fotos/telon-1280.jpg" alt="NUMA band en vivo: vocalista, guitarrista, baterista y bajista" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <video class="telon__video" data-fondo data-src-h="assets/video/telon-sesion.mp4" data-src-v="assets/video/reel-sesion.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+            <div class="telon__texto">
+              <p class="telon__frase" data-anima="telon" data-manual>La música de tus <em>grandes noches</em></p>
+              <ul class="telon__lista"><li>Bodas</li><li>Corporativos y marcas</li><li>Fiestas privadas</li><li>Hoteles y restaurantes</li></ul>
+            </div>
+            <canvas class="telon__lienzo" aria-hidden="true"></canvas>
+            <button type="button" class="sonido sonido--telon" data-sonido-telon data-cta="sonido_telon" hidden><svg class="icono i-mudo" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="icono i-sonido" aria-hidden="true"><use href="#i-sonido"/></svg><span data-sonido-texto>Escuchar</span></button>
+            <p class="telon__cierre" aria-hidden="true"><span lang="en">Luxury Live Music Experience</span><small>Desliza y entra</small><i></i></p>
+          </div>
+        </div>
+      </div>
+      <header class="contenedor eventos__cab">
+        <p class="ceja ceja--centro">Banda para eventos</p>
+        <h2 class="titulo titulo--mayus" id="eventos-titulo" data-anima="cae"><span class="linea">Una banda en vivo</span> <span class="linea">para cada <em>ocasión</em></span></h2>
+        <p class="encabezado__texto" data-anima="parrafo">Dinos qué celebras, cuándo y dónde. Preparamos tu cotización alrededor del momento que más te importa.</p>
+      </header>
+      <ol class="paneles">
+          <li class="panel" data-panel>
+            <div class="panel__marco">
+              <picture class="panel__foto">
+                <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/fotos/panel-bodas-movil-600.avif 600w, assets/img/fotos/panel-bodas-movil-1000.avif 1000w" sizes="100vw" width="600" height="900">
+                <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/fotos/panel-bodas-movil-600.webp 600w, assets/img/fotos/panel-bodas-movil-1000.webp 1000w" sizes="100vw" width="600" height="900">
+                <source type="image/avif" srcset="assets/img/fotos/panel-bodas-960.avif 960w, assets/img/fotos/panel-bodas-1600.avif 1600w, assets/img/fotos/panel-bodas-2400.avif 2400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/fotos/panel-bodas-960.webp 960w, assets/img/fotos/panel-bodas-1600.webp 1600w, assets/img/fotos/panel-bodas-2400.webp 2400w" sizes="100vw">
+                <img src="assets/img/fotos/panel-bodas-960.jpg" alt="Los cuatro integrantes de NUMA en pose elegante entre lámparas rojas" width="960" height="540" loading="lazy" decoding="async">
+              </picture>
+              <div class="panel__texto contenedor">
+                <div class="panel__caja">
+                  <p class="panel__num" aria-hidden="true">I<span> / IV</span></p>
+                  <h3 class="panel__titulo" data-anima="capitulo" data-manual><span class="mascara"><span>Bodas</span></span></h3>
+                  <span class="panel__hilo" aria-hidden="true"></span>
+                  <p class="panel__desc" data-anima="parrafo" data-manual>Del «sí, acepto» al último baile: elige si quieres a la banda en la ceremonia, el cóctel, la cena o la fiesta.</p>
+                  <a href="#contacto" class="boton boton--linea" data-cta="evento_1" data-evento="Boda">Cotizar mi boda</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="panel panel--der" data-panel>
+            <div class="panel__marco">
+              <picture class="panel__foto">
+                <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/fotos/panel-marcas-movil-600.avif 600w, assets/img/fotos/panel-marcas-movil-1000.avif 1000w" sizes="100vw" width="600" height="900">
+                <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/fotos/panel-marcas-movil-600.webp 600w, assets/img/fotos/panel-marcas-movil-1000.webp 1000w" sizes="100vw" width="600" height="900">
+                <source type="image/avif" srcset="assets/img/fotos/panel-marcas-960.avif 960w, assets/img/fotos/panel-marcas-1600.avif 1600w, assets/img/fotos/panel-marcas-2400.avif 2400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/fotos/panel-marcas-960.webp 960w, assets/img/fotos/panel-marcas-1600.webp 1600w, assets/img/fotos/panel-marcas-2400.webp 2400w" sizes="100vw">
+                <img src="assets/img/fotos/panel-marcas-960.jpg" alt="NUMA band en vivo ante su público en Guadalajara" width="960" height="540" loading="lazy" decoding="async">
+              </picture>
+              <div class="panel__texto contenedor">
+                <div class="panel__caja">
+                  <p class="panel__num" aria-hidden="true">II<span> / IV</span></p>
+                  <h3 class="panel__titulo" data-anima="capitulo" data-manual><span class="mascara"><span>Corporativos y marcas</span></span></h3>
+                  <span class="panel__hilo" aria-hidden="true"></span>
+                  <p class="panel__desc" data-anima="parrafo" data-manual>Lanzamientos, aniversarios y activaciones: una banda que atrae miradas, reúne público y deja tu marca sonando.</p>
+                  <a href="#contacto" class="boton boton--linea" data-cta="evento_2" data-evento="Corporativo o marca">Cotizar mi evento de marca</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="panel panel--completa" data-panel>
+            <div class="panel__marco">
+              <picture class="panel__foto">
+                <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/fotos/panel-fiestas-movil-600.avif 600w, assets/img/fotos/panel-fiestas-movil-1000.avif 1000w" sizes="100vw" width="600" height="750">
+                <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/fotos/panel-fiestas-movil-600.webp 600w, assets/img/fotos/panel-fiestas-movil-1000.webp 1000w" sizes="100vw" width="600" height="750">
+                <source type="image/avif" srcset="assets/img/fotos/panel-fiestas-960.avif 960w, assets/img/fotos/panel-fiestas-1600.avif 1600w, assets/img/fotos/panel-fiestas-2400.avif 2400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/fotos/panel-fiestas-960.webp 960w, assets/img/fotos/panel-fiestas-1600.webp 1600w, assets/img/fotos/panel-fiestas-2400.webp 2400w" sizes="100vw">
+                <img src="assets/img/fotos/panel-fiestas-960.jpg" alt="Los cuatro integrantes de NUMA, serios, sentados frente a la cortina roja del estudio" width="960" height="540" loading="lazy" decoding="async">
+              </picture>
+              <div class="panel__texto contenedor">
+                <div class="panel__caja">
+                  <p class="panel__num" aria-hidden="true">III<span> / IV</span></p>
+                  <h3 class="panel__titulo" data-anima="capitulo" data-manual><span class="mascara"><span>Fiestas privadas</span></span></h3>
+                  <span class="panel__hilo" aria-hidden="true"></span>
+                  <p class="panel__desc" data-anima="parrafo" data-manual>XV años, cumpleaños, aniversarios y graduaciones con un ritmo que no deja a nadie en su silla.</p>
+                  <a href="#contacto" class="boton boton--linea" data-cta="evento_3" data-evento="Fiesta privada">Cotizar mi fiesta</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="panel panel--der" data-panel>
+            <div class="panel__marco">
+              <picture class="panel__foto">
+                <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/fotos/panel-noches-movil-600.avif 600w, assets/img/fotos/panel-noches-movil-1000.avif 1000w" sizes="100vw" width="600" height="900">
+                <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/fotos/panel-noches-movil-600.webp 600w, assets/img/fotos/panel-noches-movil-1000.webp 1000w" sizes="100vw" width="600" height="900">
+                <source type="image/avif" srcset="assets/img/fotos/panel-noches-960.avif 960w, assets/img/fotos/panel-noches-1600.avif 1600w, assets/img/fotos/panel-noches-2400.avif 2400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/fotos/panel-noches-960.webp 960w, assets/img/fotos/panel-noches-1600.webp 1600w, assets/img/fotos/panel-noches-2400.webp 2400w" sizes="100vw">
+                <img src="assets/img/fotos/panel-noches-960.jpg" alt="NUMA en vivo vista desde el piso superior, con el público sentado alrededor del escenario" width="960" height="540" loading="lazy" decoding="async">
+              </picture>
+              <div class="panel__texto contenedor">
+                <div class="panel__caja">
+                  <p class="panel__num" aria-hidden="true">IV<span> / IV</span></p>
+                  <h3 class="panel__titulo" data-anima="capitulo" data-manual><span class="mascara"><span>Hoteles y restaurantes</span></span></h3>
+                  <span class="panel__hilo" aria-hidden="true"></span>
+                  <p class="panel__desc" data-anima="parrafo" data-manual>Música en vivo que da un motivo para llegar y muchos para quedarse: bares, restaurantes, hoteles y terrazas.</p>
+                  <a href="#contacto" class="boton boton--linea" data-cta="evento_4" data-evento="Hotel o restaurante">Cotizar mi noche en vivo</a>
+                </div>
+              </div>
+            </div>
+          </li>
+      </ol>
+    </section>
+
+    <!-- ═══ POR QUÉ NUMA: la foto permanece a un lado y cambia con cada razón ═══ -->
+    <section class="porque" id="por-que" aria-labelledby="porque-titulo">
+      <div class="contenedor porque__cuerpo">
+        <div class="porque__marco" aria-hidden="true" data-marco>
+          <picture class="activa"><source type="image/avif" srcset="assets/img/fotos/porque-banda-700.avif 700w, assets/img/fotos/porque-banda-1400.avif 1400w" sizes="(min-width: 900px) 42vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-banda-700.webp 700w, assets/img/fotos/porque-banda-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 1px"><img src="assets/img/fotos/porque-banda-700.jpg" alt="" width="700" height="875" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/fotos/porque-imagen-700.avif 700w, assets/img/fotos/porque-imagen-1400.avif 1400w" sizes="(min-width: 900px) 42vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-imagen-700.webp 700w, assets/img/fotos/porque-imagen-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 1px"><img src="assets/img/fotos/porque-imagen-700.jpg" alt="" width="700" height="875" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/fotos/porque-groove-700.avif 700w, assets/img/fotos/porque-groove-1400.avif 1400w" sizes="(min-width: 900px) 42vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-groove-700.webp 700w, assets/img/fotos/porque-groove-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 1px"><img src="assets/img/fotos/porque-groove-700.jpg" alt="" width="700" height="875" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/fotos/porque-publico-700.avif 700w, assets/img/fotos/porque-publico-1400.avif 1400w" sizes="(min-width: 900px) 42vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-publico-700.webp 700w, assets/img/fotos/porque-publico-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 1px"><img src="assets/img/fotos/porque-publico-700.jpg" alt="" width="700" height="875" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/fotos/porque-cotiza-700.avif 700w, assets/img/fotos/porque-cotiza-1400.avif 1400w" sizes="(min-width: 900px) 42vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-cotiza-700.webp 700w, assets/img/fotos/porque-cotiza-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 1px"><img src="assets/img/fotos/porque-cotiza-700.jpg" alt="" width="700" height="875" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="porque__columna">
+          <header class="encabezado">
+            <p class="ceja">Por qué NUMA</p>
+            <h2 class="titulo" id="porque-titulo" data-anima="ola"><span class="linea">Elegancia que se ve.</span> <span class="linea"><em>Energía que contagia.</em></span></h2>
+          </header>
+          <ol class="razones">
+            <li class="razon activa" data-razon="0">
+              <span class="razon__num" aria-hidden="true">01</span>
+              <h3 data-anima="barrido" data-manual>Una banda de verdad</h3>
+              <p data-anima="parrafo" data-manual>Voz, guitarra, bajo y batería tocando juntos, en el momento, para tu gente.</p>
+              <figure class="razon__foto"><picture><source type="image/avif" srcset="assets/img/fotos/porque-banda-700.avif 700w, assets/img/fotos/porque-banda-1400.avif 1400w" sizes="(max-width: 899px) 92vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-banda-700.webp 700w, assets/img/fotos/porque-banda-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 1px"><img src="assets/img/fotos/porque-banda-700.jpg" alt="NUMA tocando en vivo: voz, guitarra y batería" width="700" height="875" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="razon" data-razon="1">
+              <span class="razon__num" aria-hidden="true">02</span>
+              <h3 data-anima="barrido" data-manual>Imagen a la altura</h3>
+              <p data-anima="parrafo" data-manual>Vestuario coordinado y presencia cuidada para que la banda luzca como parte de tu evento.</p>
+              <figure class="razon__foto"><picture><source type="image/avif" srcset="assets/img/fotos/porque-imagen-700.avif 700w, assets/img/fotos/porque-imagen-1400.avif 1400w" sizes="(max-width: 899px) 92vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-imagen-700.webp 700w, assets/img/fotos/porque-imagen-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 1px"><img src="assets/img/fotos/porque-imagen-700.jpg" alt="Los cuatro integrantes de NUMA de pie, con vestuario oscuro, frente a la cortina roja" width="700" height="875" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="razon" data-razon="2">
+              <span class="razon__num" aria-hidden="true">03</span>
+              <h3 data-anima="barrido" data-manual>Groove que contagia</h3>
+              <p data-anima="parrafo" data-manual>Voz y ritmo pop-funk para que tus invitados pasen de mirar a moverse.</p>
+              <figure class="razon__foto"><picture><source type="image/avif" srcset="assets/img/fotos/porque-groove-700.avif 700w, assets/img/fotos/porque-groove-1400.avif 1400w" sizes="(max-width: 899px) 92vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-groove-700.webp 700w, assets/img/fotos/porque-groove-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 1px"><img src="assets/img/fotos/porque-groove-700.jpg" alt="La vocalista de NUMA canta con los ojos cerrados" width="700" height="875" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="razon" data-razon="3">
+              <span class="razon__num" aria-hidden="true">04</span>
+              <h3 data-anima="barrido" data-manual>Ante público real</h3>
+              <p data-anima="parrafo" data-manual>Tocamos en vivo frente a la gente. Mira los videos y las fotos más abajo.</p>
+              <figure class="razon__foto"><picture><source type="image/avif" srcset="assets/img/fotos/porque-publico-700.avif 700w, assets/img/fotos/porque-publico-1400.avif 1400w" sizes="(max-width: 899px) 92vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-publico-700.webp 700w, assets/img/fotos/porque-publico-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 1px"><img src="assets/img/fotos/porque-publico-700.jpg" alt="El público de NUMA aplaude desde sus lugares" width="700" height="875" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="razon" data-razon="4">
+              <span class="razon__num" aria-hidden="true">05</span>
+              <h3 data-anima="barrido" data-manual>Cotizar toma un mensaje</h3>
+              <p data-anima="parrafo" data-manual>Escríbenos por WhatsApp con tu fecha y tu lugar, y preparamos tu cotización.</p>
+              <figure class="razon__foto"><picture><source type="image/avif" srcset="assets/img/fotos/porque-cotiza-700.avif 700w, assets/img/fotos/porque-cotiza-1400.avif 1400w" sizes="(max-width: 899px) 92vw, 1px"><source type="image/webp" srcset="assets/img/fotos/porque-cotiza-700.webp 700w, assets/img/fotos/porque-cotiza-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 1px"><img src="assets/img/fotos/porque-cotiza-700.jpg" alt="El bajista de NUMA concentrado tocando en vivo" width="700" height="875" loading="lazy" decoding="async"></picture></figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ VIDEOS: versiones en vivo grabadas por la banda ═══ -->
+    <section class="videos" id="videos" aria-labelledby="videos-titulo">
+      <div class="contenedor">
+        <header class="encabezado encabezado--centro">
+          <p class="ceja ceja--centro">Videos</p>
+          <h2 class="titulo titulo--mayus" id="videos-titulo" data-anima="cae"><span class="linea">Dale play</span> <span class="linea">a <em>NUMA</em></span></h2>
+          <p class="encabezado__texto" data-anima="parrafo">Tres versiones en vivo para que escuches cómo suena la banda antes de apartar tu fecha.</p>
+        </header>
+        <div class="escenario" data-videos data-revela="sube">
+          <div class="escenario__pantalla">
+            <video class="escenario__video" controls playsinline preload="none" width="1280" height="720" poster="assets/video/numa-monaco-portada-1280.webp" aria-label="Video de NUMA: Mónaco">
+              <source src="assets/video/numa-monaco-720.mp4" type="video/mp4" media="(max-width: 899px)">
+              <source src="assets/video/numa-monaco-1080.mp4" type="video/mp4">
+              <p>Tu navegador no puede mostrar el video. <a href="assets/video/numa-monaco-720.mp4">Ábrelo aquí</a>.</p>
+            </video>
+            <button type="button" class="escenario__play" data-play data-cta="video_play" aria-label="Reproducir Mónaco" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          </div>
+          <p class="escenario__titulo" aria-live="polite"><b data-nombre-actual>Mónaco</b> <span data-credito>Versión de NUMA · Original de Danny Ocean y LAGOS</span></p>
+          <p class="escenario__aviso" data-aviso role="status"></p>
+          <ul class="escenario__lista" aria-label="Elige un video">
+            <li><a class="pista" href="assets/video/numa-monaco-720.mp4" data-video="numa-monaco" data-nombre="Mónaco" data-autor="Danny Ocean y LAGOS" data-cta="video_monaco" aria-current="true"><img src="assets/video/numa-monaco-portada-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><b>Mónaco</b><small>Danny Ocean y LAGOS <span aria-hidden="true">·</span> 1:23</small><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></a></li>
+            <li><a class="pista" href="assets/video/numa-vivir-asi-720.mp4" data-video="numa-vivir-asi" data-nombre="Vivir así" data-autor="Nathy Peluso" data-cta="video_vivir_asi"><img src="assets/video/numa-vivir-asi-portada-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><b>Vivir así</b><small>Nathy Peluso <span aria-hidden="true">·</span> 1:55</small><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></a></li>
+            <li><a class="pista" href="assets/video/numa-ojos-marrones-720.mp4" data-video="numa-ojos-marrones" data-nombre="Ojos marrones" data-autor="Lasso" data-cta="video_ojos_marrones"><img src="assets/video/numa-ojos-marrones-portada-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><b>Ojos marrones</b><small>Lasso <span aria-hidden="true">·</span> 1:11</small><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></a></li>
+          </ul>
+          <p class="escenario__cta"><a class="boton boton--solido" href="#contacto" data-cta="videos_cotizar">Quiero este sonido en mi evento</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EN VIVO (prueba real): carrusel ═══ -->
+    <section class="vivo" id="galeria" aria-labelledby="vivo-titulo">
+      <header class="contenedor encabezado encabezado--centro">
+        <p class="ceja ceja--centro">En vivo</p>
+        <h2 class="titulo titulo--mayus" id="vivo-titulo" data-anima="enfoca"><span class="linea">Así se</span> <span class="linea"><em>vive</em></span></h2>
+      </header>
+      <div class="contenedor plaza">
+        <ul class="plaza__fila" data-plaza data-revela="escalera" aria-label="Videos de NUMA en vivo">
+          <li class="clip">
+            <div class="clip__pantalla">
+              <video controls playsinline preload="none" width="720" height="900" data-poster="assets/video/numa-plaza-1-portada.webp" src="assets/video/numa-plaza-1.mp4" aria-label="NUMA en vivo, video 1"></video>
+              <button type="button" class="clip__play" data-cta="video_plaza_1" aria-label="Escuchar el video 1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </li>
+          <li class="clip">
+            <div class="clip__pantalla">
+              <video controls playsinline preload="none" width="720" height="900" data-poster="assets/video/numa-plaza-2-portada.webp" src="assets/video/numa-plaza-2.mp4" aria-label="NUMA en vivo, video 2"></video>
+              <button type="button" class="clip__play" data-cta="video_plaza_2" aria-label="Escuchar el video 2" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </li>
+          <li class="clip">
+            <div class="clip__pantalla">
+              <video controls playsinline preload="none" width="720" height="900" data-poster="assets/video/numa-plaza-3-portada.webp" src="assets/video/numa-plaza-3.mp4" aria-label="NUMA en vivo, video 3"></video>
+              <button type="button" class="clip__play" data-cta="video_plaza_3" aria-label="Escuchar el video 3" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </li>
+          <li class="clip">
+            <div class="clip__pantalla">
+              <video controls playsinline preload="none" width="720" height="900" data-poster="assets/video/numa-plaza-4-portada.webp" src="assets/video/numa-plaza-4.mp4" aria-label="NUMA en vivo, video 4"></video>
+              <button type="button" class="clip__play" data-cta="video_plaza_4" aria-label="Escuchar el video 4" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </li>
+          <li class="clip">
+            <div class="clip__pantalla">
+              <video controls playsinline preload="none" width="720" height="900" data-poster="assets/video/numa-plaza-5-portada.webp" src="assets/video/numa-plaza-5.mp4" aria-label="NUMA en vivo, video 5"></video>
+              <button type="button" class="clip__play" data-cta="video_plaza_5" aria-label="Escuchar el video 5" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Fotos de NUMA en vivo">
+        <ul class="carrusel__pista" tabindex="0" aria-label="Fotos: desliza, arrastra o usa las flechas">
+            <li class="lamina lamina--ancha" aria-roledescription="diapositiva" aria-label="1 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 1" data-grande="assets/img/fotos/car-01-1600.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-01-900.avif 900w, assets/img/fotos/car-01-1600.avif 1600w" sizes="(max-width: 759px) 86vw, 760px"><source type="image/webp" srcset="assets/img/fotos/car-01-900.webp 900w, assets/img/fotos/car-01-1600.webp 1600w" sizes="(max-width: 759px) 86vw, 760px"><img src="assets/img/fotos/car-01-900.jpg" alt="NUMA en el escenario ante su público" width="900" height="600" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="2 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 2" data-grande="assets/img/fotos/car-02-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-02-600.avif 600w, assets/img/fotos/car-02-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-02-600.webp 600w, assets/img/fotos/car-02-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-02-600.jpg" alt="La vocalista de NUMA canta frente al micrófono" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="3 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 3" data-grande="assets/img/fotos/car-03-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-03-600.avif 600w, assets/img/fotos/car-03-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-03-600.webp 600w, assets/img/fotos/car-03-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-03-600.jpg" alt="El guitarrista de NUMA concentrado en su guitarra" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--ancha" aria-roledescription="diapositiva" aria-label="4 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 4" data-grande="assets/img/fotos/car-04-1600.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-04-900.avif 900w, assets/img/fotos/car-04-1600.avif 1600w" sizes="(max-width: 759px) 86vw, 760px"><source type="image/webp" srcset="assets/img/fotos/car-04-900.webp 900w, assets/img/fotos/car-04-1600.webp 1600w" sizes="(max-width: 759px) 86vw, 760px"><img src="assets/img/fotos/car-04-900.jpg" alt="El guitarrista de NUMA toca con los ojos cerrados" width="900" height="600" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="5 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 5" data-grande="assets/img/fotos/car-05-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-05-600.avif 600w, assets/img/fotos/car-05-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-05-600.webp 600w, assets/img/fotos/car-05-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-05-600.jpg" alt="El bajista de NUMA sonríe mientras toca" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="6 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 6" data-grande="assets/img/fotos/car-06-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-06-600.avif 600w, assets/img/fotos/car-06-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-06-600.webp 600w, assets/img/fotos/car-06-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-06-600.jpg" alt="El baterista de NUMA tocando" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--ancha" aria-roledescription="diapositiva" aria-label="7 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 7" data-grande="assets/img/fotos/car-07-1600.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-07-900.avif 900w, assets/img/fotos/car-07-1600.avif 1600w" sizes="(max-width: 759px) 86vw, 760px"><source type="image/webp" srcset="assets/img/fotos/car-07-900.webp 900w, assets/img/fotos/car-07-1600.webp 1600w" sizes="(max-width: 759px) 86vw, 760px"><img src="assets/img/fotos/car-07-900.jpg" alt="El público aplaude durante la presentación de NUMA" width="900" height="600" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="8 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 8" data-grande="assets/img/fotos/car-08-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-08-600.avif 600w, assets/img/fotos/car-08-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-08-600.webp 600w, assets/img/fotos/car-08-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-08-600.jpg" alt="La vocalista de NUMA canta de perfil" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--ancha" aria-roledescription="diapositiva" aria-label="9 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 9" data-grande="assets/img/fotos/car-09-1600.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-09-900.avif 900w, assets/img/fotos/car-09-1600.avif 1600w" sizes="(max-width: 759px) 86vw, 760px"><source type="image/webp" srcset="assets/img/fotos/car-09-900.webp 900w, assets/img/fotos/car-09-1600.webp 1600w" sizes="(max-width: 759px) 86vw, 760px"><img src="assets/img/fotos/car-09-900.jpg" alt="La batería y el bajo en blanco y negro, con el público al frente" width="900" height="600" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="10 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 10" data-grande="assets/img/fotos/car-10-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-10-600.avif 600w, assets/img/fotos/car-10-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-10-600.webp 600w, assets/img/fotos/car-10-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-10-600.jpg" alt="El bajista de NUMA visto desde abajo mientras toca" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--ancha" aria-roledescription="diapositiva" aria-label="11 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 11" data-grande="assets/img/fotos/car-11-1600.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-11-900.avif 900w, assets/img/fotos/car-11-1600.avif 1600w" sizes="(max-width: 759px) 86vw, 760px"><source type="image/webp" srcset="assets/img/fotos/car-11-900.webp 900w, assets/img/fotos/car-11-1600.webp 1600w" sizes="(max-width: 759px) 86vw, 760px"><img src="assets/img/fotos/car-11-900.jpg" alt="El público reunido frente a NUMA" width="900" height="600" loading="lazy" decoding="async"></picture></button>
+            </li>
+            <li class="lamina lamina--alta" aria-roledescription="diapositiva" aria-label="12 de 12">
+              <button type="button" class="lamina__foto" aria-label="Ver en grande la foto 12" data-grande="assets/img/fotos/car-12-1200.webp"><picture><source type="image/avif" srcset="assets/img/fotos/car-12-600.avif 600w, assets/img/fotos/car-12-1200.avif 1200w" sizes="(max-width: 759px) 70vw, 420px"><source type="image/webp" srcset="assets/img/fotos/car-12-600.webp 600w, assets/img/fotos/car-12-1200.webp 1200w" sizes="(max-width: 759px) 70vw, 420px"><img src="assets/img/fotos/car-12-600.jpg" alt="La vocalista canta con los ojos cerrados" width="600" height="900" loading="lazy" decoding="async"></picture></button>
+            </li>
+        </ul>
+        <div class="contenedor carrusel__mandos">
+          <p class="carrusel__cuenta"><span data-actual>01</span> <i aria-hidden="true">/</i> 12</p>
+          <div class="carrusel__barra" aria-hidden="true"><i></i></div>
+          <div class="carrusel__botones">
+            <button type="button" data-ant aria-label="Foto anterior"><svg class="icono icono--giro" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            <button type="button" data-pausa aria-label="Pausar el carrusel"><svg class="icono i-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icono i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+            <button type="button" data-sig aria-label="Foto siguiente"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          </div>
+        </div>
+        <div class="contenedor carrusel__minis">
+            <button type="button" aria-label="Ir a la foto 1"><img src="assets/img/fotos/car-01-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 2"><img src="assets/img/fotos/car-02-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 3"><img src="assets/img/fotos/car-03-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 4"><img src="assets/img/fotos/car-04-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 5"><img src="assets/img/fotos/car-05-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 6"><img src="assets/img/fotos/car-06-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 7"><img src="assets/img/fotos/car-07-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 8"><img src="assets/img/fotos/car-08-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 9"><img src="assets/img/fotos/car-09-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 10"><img src="assets/img/fotos/car-10-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 11"><img src="assets/img/fotos/car-11-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></button>
+            <button type="button" aria-label="Ir a la foto 12"><img src="assets/img/fotos/car-12-600.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <p class="vivo__accion"><a href="#contacto" class="boton boton--solido" data-cta="galeria">Quiero vivirlo en mi evento</a></p>
+      <dialog class="visor" aria-label="Foto en grande">
+        <button type="button" class="visor__cerrar" data-cerrar aria-label="Cerrar">×</button>
+        <button type="button" class="visor__paso visor__paso--ant" data-visor-ant aria-label="Foto anterior"><svg class="icono icono--giro" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        <figure><img alt="" width="1600" height="1067"></figure>
+        <button type="button" class="visor__paso visor__paso--sig" data-visor-sig aria-label="Foto siguiente"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </dialog>
+    </section>
+
+    <!-- [COMPLETAR: testimonios] Agregar aquí solo material real y con autorización. -->
+
+    <!-- ═══ PREGUNTAS ═══ -->
+    <section class="dudas" id="preguntas" aria-labelledby="dudas-titulo">
+      <div class="contenedor dudas__cuerpo">
+        <header class="encabezado dudas__cab">
+          <p class="ceja">Preguntas frecuentes</p>
+          <h2 class="titulo" id="dudas-titulo" data-anima="mascara"><span class="linea">Todo claro antes</span> <span class="linea"><em>de tu gran día</em></span></h2>
+        </header>
+        <div class="dudas__lista" data-revela="escalera">
+          <details name="dudas"><summary>¿Qué es NUMA band?</summary><p>NUMA, o NUMA band, es una banda para eventos con voz, guitarra, bajo y batería. Lleva pop-funk en vivo a bodas, eventos de marca, fiestas privadas, hoteles y restaurantes en Guadalajara y todo México.</p></details>
+          <details name="dudas"><summary>¿Para qué tipo de eventos puedo contratar a NUMA?</summary><p>Para bodas, eventos corporativos y de marca, fiestas privadas (XV años, cumpleaños, aniversarios y graduaciones) y noches en vivo en restaurantes, bares, hoteles y terrazas.</p></details>
+          <details name="dudas"><summary>¿Qué incluye la banda?</summary><p>La banda completa: voz, guitarra, bajo y batería tocando en vivo.</p></details>
+          <details name="dudas"><summary>¿Qué estilo de música tocan?</summary><p>Pop-funk. Si tienes canciones o un ambiente en mente, cuéntanoslo al cotizar y lo revisamos contigo.</p></details>
+          <details name="dudas"><summary>¿Cuánto cuesta contratar una banda en vivo?</summary><p>Depende de tu evento. Compártenos fecha, lugar, horario y cuánta música quieres, y preparamos una cotización a tu medida.</p></details>
+          <details name="dudas"><summary>¿Qué datos necesito para cotizar?</summary><p>Fecha, ciudad y lugar, horario, tipo de evento y, si ya lo sabes, número aproximado de invitados.</p></details>
+          <details name="dudas"><summary>¿Con cuánta anticipación conviene escribir?</summary><p>En cuanto tengas fecha. Así revisamos disponibilidad antes de que armes todo lo demás alrededor de la música.</p></details>
+          <details name="dudas"><summary>¿Qué equipo de sonido se necesita?</summary><p>Depende del lugar y del número de invitados. Pide que quede especificado en tu cotización antes de confirmar.</p></details>
+          <details name="dudas"><summary>¿Tocan fuera de Guadalajara?</summary><p>Sí, tocamos en Guadalajara y en todo México. Escríbenos la ciudad y el lugar de tu evento para preparar tu cotización.</p></details>
+          <details name="dudas"><summary>¿Puedo conocerlos antes de contratar?</summary><p>Mira nuestros videos y fotos aquí en la página y visita nuestras redes; si te queda alguna duda, escríbenos.</p></details>
+        </div>
+        <div class="charla" role="group" aria-label="Pregúntale a NUMA" data-charla data-revela="sube">
+          <span class="charla__disco" aria-hidden="true"></span>
+          <div class="charla__tarjeta">
+            <div class="charla__cab">
+              <img src="assets/img/numa-insignia.svg" alt="" width="100" height="100" loading="lazy">
+              <p><b>Pregúntale a NUMA</b><span class="charla__ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+              <button type="button" class="charla__pausa" data-charla-pausa aria-label="Pausar la conversación"><svg class="icono i-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icono i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+            </div>
+            <div class="charla__hilo" role="log" aria-live="off" aria-label="Conversación con NUMA" tabindex="0" data-hilo><p class="msj msj--numa">¡Hola! 👋 Toca una pregunta y te cuento cómo llevamos la música a tu evento.</p></div>
+            <div class="charla__chips" role="group" aria-label="Preguntas rápidas" data-chips></div>
+            <button type="button" class="charla__wa" popovertarget="wa-menu" data-cta="chat_whatsapp"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>Hablar por WhatsApp</button>
+            <ul hidden data-guion>
+              <li data-p="¿Para qué eventos tocan?" data-chip="¿Qué eventos?">Bodas, eventos de empresa y de marca, fiestas privadas y noches en vivo en restaurantes, bares, hoteles y terrazas.</li>
+              <li data-p="¿Quiénes integran la banda?" data-chip="¿Quiénes son?">Voz, guitarra, bajo y batería. NUMA llega como banda completa.</li>
+              <li data-p="¿Qué estilo tocan?" data-chip="¿Qué estilo?">Pop-funk con mucho groove. Cuéntanos el ambiente y las canciones que imaginas y lo revisamos contigo.</li>
+              <li data-p="¿Cuánto cuesta contratarlos?" data-chip="¿Cuánto cuesta?">Cada evento es distinto. Con fecha, lugar, horario y duración preparamos tu cotización a la medida.</li>
+              <li data-p="¿Dónde los puedo ver?" data-chip="Verlos en vivo">Aquí mismo: en esta página hay videos de la banda con sonido y fotos en vivo.</li>
+              <li data-p="¿Cómo cotizo mi fecha?" data-chip="¿Cómo cotizo?">Escríbenos por WhatsApp con tu fecha y tu lugar. ¡De la música nos encargamos nosotros!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ COTIZA TU FECHA: la única conversión. Sin servidor: abre WhatsApp con el mensaje listo. ═══ -->
+    <section class="cotiza" id="contacto" aria-labelledby="cotiza-titulo">
+      <div class="contenedor cotiza__cuerpo">
+        <div class="cotiza__texto">
+          <p class="ceja">Cotiza tu fecha</p>
+          <h2 class="titulo" id="cotiza-titulo" data-anima="enfoca"><span class="linea">Hagamos que</span> <span class="linea"><em>suene tu evento</em></span></h2>
+          <p data-anima="parrafo">Cuéntanos la fecha, el lugar y qué celebras. Tu cotización empieza con un mensaje.</p>
+          <ul class="vias" data-revela="escalera">
+            <li><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://wa.me/523316378504?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="whatsapp_contacto_1"><span class="oculto-lector">WhatsApp: </span>+52 33 1637 8504</a><a class="vias__llamar" href="tel:+523316378504" data-cta="llamar_1" aria-label="Llamar al +52 33 1637 8504"><svg class="icono" aria-hidden="true"><use href="#i-tel"/></svg><span>Llamar</span></a></li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://wa.me/523335021853?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="whatsapp_contacto_2"><span class="oculto-lector">WhatsApp: </span>+52 33 3502 1853</a><a class="vias__llamar" href="tel:+523335021853" data-cta="llamar_2" aria-label="Llamar al +52 33 3502 1853"><svg class="icono" aria-hidden="true"><use href="#i-tel"/></svg><span>Llamar</span></a></li>
+          </ul>
+          <p class="redes__titulo">Escúchanos en redes</p>
+          <ul class="redes redes--contacto"><li><a href="https://www.instagram.com/_numamusic?lqvp=MnV5YW52dngzaGYw" target="_blank" rel="noopener noreferrer" data-cta="contacto_ig" class="red red--ig"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram<span class="oculto-lector"> de NUMA</span></span></a></li><li><a href="https://www.tiktok.com/@numa_music1?_r=1&amp;_t=ZS-9Bqw6Z54cD7" target="_blank" rel="noopener noreferrer" data-cta="contacto_tiktok" class="red red--tiktok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok<span class="oculto-lector"> de NUMA</span></span></a></li><li><a href="https://www.facebook.com/share/19p6Dfw7f9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-cta="contacto_facebook" class="red red--facebook"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg><span>Facebook<span class="oculto-lector"> de NUMA</span></span></a></li></ul>
+        </div>
+        <form class="formulario" id="formulario" action="#contacto" method="get" novalidate aria-label="Cotiza tu evento" data-revela="escalera">
+          <div class="campo">
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="err-nombre">
+            <p class="campo__error" id="err-nombre" hidden>Escribe tu nombre para saber cómo llamarte.</p>
+          </div>
+          <div class="campo">
+            <label for="f-marca">¿Cuándo y dónde es?</label>
+            <input id="f-marca" name="marca" type="text" autocomplete="off" placeholder="Ej. 15 de mayo, salón en Zapopan" required aria-describedby="err-marca">
+            <p class="campo__error" id="err-marca" hidden>Dinos cuándo y dónde será tu evento.</p>
+          </div>
+          <div class="campo">
+            <label for="f-contacto">Tu número de WhatsApp</label>
+            <input id="f-contacto" name="contacto" type="tel" inputmode="tel" autocomplete="tel" placeholder="A 10 dígitos, para contestarte" required aria-describedby="err-contacto">
+            <p class="campo__error" id="err-contacto" hidden>Escribe tu número de WhatsApp para responderte.</p>
+          </div>
+          <fieldset class="campo opciones">
+            <legend>¿Qué vas a celebrar? <span>(opcional)</span></legend>
+            <div>
+              <label><input type="checkbox" name="servicio" value="Boda"><span>Boda</span></label>
+              <label><input type="checkbox" name="servicio" value="Corporativo o marca"><span>Corporativo o marca</span></label>
+              <label><input type="checkbox" name="servicio" value="Fiesta privada"><span>Fiesta privada</span></label>
+              <label><input type="checkbox" name="servicio" value="Hotel o restaurante"><span>Hotel o restaurante</span></label>
+              <label><input type="checkbox" name="servicio" value="Otro"><span>Otro</span></label>
+            </div>
+          </fieldset>
+          <div class="campo">
+            <label for="f-mensaje">Cuéntanos más <span>(opcional)</span></label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" placeholder="Horario, invitados, canciones favoritas o el ambiente que imaginas"></textarea>
+          </div>
+          <div class="trampa" aria-hidden="true"><label for="f-web">No llenes este campo</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="formulario__acciones">
+            <button type="submit" class="boton boton--solido boton--wa" name="canal" value="whatsapp" data-cta="formulario_whatsapp"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar mi fecha por WhatsApp</button>
+          </div>
+          <p class="formulario__estado" id="formulario-estado" role="status" aria-live="polite"></p>
+          <p class="formulario__nota">Se abre WhatsApp con tu mensaje ya escrito. Tú decides si lo envías. Consulta el <a href="aviso-de-privacidad.html">Aviso de Privacidad</a>.</p>
+          <noscript><p class="formulario__nota">Para cotizar sin JavaScript, usa los datos de contacto de esta sección.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <img class="pie__logo" src="assets/img/numa-logo-oro.svg" alt="NUMA" width="444" height="122" loading="lazy" data-revela="sube">
+      <p class="pie__frase" lang="en" data-anima="enfoca">Luxury Live Music Experience</p>
+      <p class="pie__texto" data-anima="parrafo">NUMA band: banda para eventos en Guadalajara y todo México. Pop-funk en vivo para bodas, marcas, fiestas privadas, hoteles y restaurantes.</p>
+      <ul class="redes redes--pie"><li><a href="https://www.instagram.com/_numamusic?lqvp=MnV5YW52dngzaGYw" target="_blank" rel="noopener noreferrer" data-cta="pie_ig" class="red red--ig"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram<span class="oculto-lector"> de NUMA</span></span></a></li><li><a href="https://www.tiktok.com/@numa_music1?_r=1&amp;_t=ZS-9Bqw6Z54cD7" target="_blank" rel="noopener noreferrer" data-cta="pie_tiktok" class="red red--tiktok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok<span class="oculto-lector"> de NUMA</span></span></a></li><li><a href="https://www.facebook.com/share/19p6Dfw7f9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-cta="pie_facebook" class="red red--facebook"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg><span>Facebook<span class="oculto-lector"> de NUMA</span></span></a></li></ul>
+      <p class="pie__wa" data-revela="escalera"><a href="https://wa.me/523316378504?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="pie_wa_1"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>+52 33 1637 8504</a><a href="https://wa.me/523335021853?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="pie_wa_2"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>+52 33 3502 1853</a></p>
+      <nav class="pie__nav" aria-label="Pie de página">
+        <a href="#brecha">El momento</a><a href="#servicios">Eventos</a><a href="#por-que">Por qué NUMA</a><a href="#videos">Videos</a><a href="#galeria">En vivo</a><a href="#preguntas">Preguntas</a><a href="#contacto" data-cta="pie">Cotiza tu fecha</a>
+      </nav>
+      <p class="pie__legal">© 2026 NUMA <span aria-hidden="true">·</span> <a href="aviso-de-privacidad.html">Aviso de Privacidad</a></p>
+      <p class="firma"><img src="assets/img/ona-logo-crema.svg" alt="ONA estudio creativo" width="220" height="188" loading="lazy" decoding="async"><a class="firma__ig" href="https://www.instagram.com/ona.studiosc?dmpr=OHF4bG5hOXppNnA4" target="_blank" rel="noopener noreferrer" data-cta="ona_instagram"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg>@ona.studiosc<span class="oculto-lector"> en Instagram</span></a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp: el botón abre el menú con los dos números (funciona aun sin JavaScript) -->
+  <button type="button" class="flotante" popovertarget="wa-menu" aria-label="Escríbenos por WhatsApp" data-cta="whatsapp_flotante"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg></button>
+  <div class="wa-menu" id="wa-menu" popover>
+    <p class="wa-menu__titulo">Hablemos de tu evento</p>
+    <div class="wa-menu__lista" data-wa-lista><a class="wa-op" href="https://wa.me/523316378504?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="whatsapp_menu_1"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><span><small>WhatsApp 1</small>+52 33 1637 8504</span></a><a class="wa-op" href="https://wa.me/523335021853?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="whatsapp_menu_2"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><span><small>WhatsApp 2</small>+52 33 3502 1853</span></a></div>
+  </div>
+  <dialog class="wa-elige" id="wa-elige" aria-labelledby="wa-elige-titulo">
+    <button type="button" class="wa-elige__cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="wa-elige-titulo">¡Tu mensaje está listo!</h2>
+    <p>Elige a qué número enviarlo. Se abre WhatsApp y tú decides si lo mandas.</p>
+    <div class="wa-menu__lista" data-wa-enviar><a class="wa-op" href="https://wa.me/523316378504?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="whatsapp_enviar_1"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><span><small>WhatsApp 1</small>+52 33 1637 8504</span></a><a class="wa-op" href="https://wa.me/523335021853?text=Hola%2C%20NUMA.%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener noreferrer" data-cta="whatsapp_enviar_2"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><span><small>WhatsApp 2</small>+52 33 3502 1853</span></a></div>
+  </dialog>
+</body>
+</html>
